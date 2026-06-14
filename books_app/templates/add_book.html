@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+	<div class="col-md-7">
+
+		<div class="card">
+			<div class="card-header fw-bold fs-5">Add a New Book & Review</div>
+			<div class="card-body p-4">
+				
+				<form action="/books/add/" method="POST">
+					{% csrf_token %}
+
+					<div class="mb-3">
+						<label class="form-label fw-semibold">Book Title</label>
+						<input type="text" name="title" class="form-control" placeholder="Enter book title">
+					</div>
+
+					<div class="mb-3">
+						<label class="form-label fw-semibold">Author</label>
+						<input type="text" name="author" class="form-control" placeholder="Author name">
+					</div>
+					<div class="mb-4">
+						<label class="form-label fw-semibold">Your Review</label>
+						<textarea name="review" class="form-control" rows="4" placeholder="Write your review here..."></textarea>
+					</div>
+
+					<div class="mb-4">
+						<label class="form-label fw-semibold">Rating</label>
+						<select name="rating" class="form-select">
+							<option value="">-- Select Rating --</option>
+							<option value="1">1 - Poor</option>
+							<option value="2">2 - Fair</option>
+							<option value="3">3 - Good</option>
+							<option value="4">4 - Very Good</option>
+							<option value="5">5 - Excellent</option>
+						</select>
+					</div>
+					<div class="d-flex gap-2">
+						<button type="submit" class="btn btn-dojo fw-bold px-4">Add Book & Review</button>
+						<a href="/books" class="btn btn-outline-secondary">Cancel</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endblock %}

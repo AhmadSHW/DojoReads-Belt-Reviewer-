@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="mb-4">Welcome, <span class="text-danger">{{ user.name }}</span>!</h2>
+
+<div class="row">
+	<div class="col-md-8">
+		<div class="card">
+			<div class="card-header fw-bold">Recent Book Reviews</div>
+			<div class="card-body">
+				{% for review in recent_reviews %}
+				<div class="border-bottom pb-3 mb-3">
+
+					<h5>
+						<a href="/books/{{ review.book.id }}" class="text-decoration-none text-dark">
+							{{ review.book.title }}
+						</a>
+					</h5>
+					<small class="text-muted">by {{ review.book.author }}</small>
+
+					<div class="my-1">
+						{% for star in review.filled_stars %}
+							<span class="star">*</span>
+						{% endfor %}
+						{% for star in review.empty_stars %}
+							<span class="text-muted">*</span>
+						{% endfor %}
+					</div>
+					<p class="mb-1">{{ review.content }}</p>
+					<small class="text-muted">
+						Posted by {{ review.user.name }} - {{ review.created_at|date:"M d, Y" }}
+					</small>
+				</div>
+				{% empty %}
+					<p class="text-muted">No reviews yet. Be the first!</p>
+				{% endfor %}
+			</div>
+		</div>
+	</div>
+	<div class="col-md-4">
+		<div class="card">
+			<div class="card-header fw-bold">Books with Reviews</div>
+			<div class="card-body">
+				{% for book in books_with_reviews %}
+					<a href="/books/{{ book.id }}" class="d-block text-decoration-none mb-2 text-seceondry">
+						{{ book.title }}
+					</a>
+				{% endfor %}
+			</div>
+		</div>
+		
+	</div>
+</div>
+
+{% endblock %}

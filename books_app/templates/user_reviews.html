@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-4">{{ user.name }}'s Reviews</h3>
+
+{% if reviews %}
+	{% for review in reviews %}
+	<div class="card">
+		<div class="card-body">
+
+			<h5>
+				<a href="/books/{{ review.book.id }}" class="text-decoration-none">
+					{{ review.book.title }}
+				</a>
+				<small class="text-muted">by {{ review.book.author }}</small>
+			</h5>
+
+			<div class="mb-2">
+				{% for star in review.filled_stars %}
+					<span class="star">*</span>
+				{% endfor %}
+				{% for star in review.empty_stars %}
+					<span class="text-muted">*</span>
+				{% endfor %}
+			</div>
+			<p>{{ review.content }}</p>
+
+			<div class="d-flex justify-content-between">
+				<small class="text-muted">{{ review.created_at|date:"M d, Y" }}</small>
+
+				<form action="/reviews/{{ review.id }}/delete/" method="POST" onsubmit="return confirm('Delete this review?')">
+					{% csrf_token %}
+					<button type="submit" class="btn btn-danger btn-sm">Delete</button>
+				</form>
+			</div>
+		</div>
+	</div>
+	{% endfor %}
+{% else %}
+	<div class="alert alert-info">You have not written any reviews yet.</div>
+{% endif %}
+
+<a href="/books" class="btn btn-outline-secondary mt-2">Back to Books</a>
+
+{% endblock %}
